@@ -102,4 +102,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.0.1:** now lists Powder coat 1.1.0. The Blender files are the same
 - **1.0.0:** first version
