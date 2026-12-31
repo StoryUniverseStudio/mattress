@@ -1,16 +1,14 @@
 # Mattress: notes for AI agents
 
-One adjustable mattress, with five ready-made versions. `README.md` explains it to people. This file covers what you need to use or change it.
+One adjustable mattress, with five presets. `README.md` explains it to people.
+
+**Read the [shared guide](https://github.com/StoryUniverseStudio/asset-format/blob/main/AGENT_GUIDE.md) first.** It covers getting, linking, changing and releasing any of our assets. This file covers only what is special about this one.
 
 ## Files
 
 | File | What it is |
 |---|---|
 | `Mattress.blend` | One adjustable object |
-| `<object> - Hero.blend` | One mattress each, as a plain mesh |
-| `Mattress - Standard.blend`, `- Background.blend` | All five, as plain meshes |
-| `source/mattress.py` | The node group. **This is the master** |
-| `source/build.py` | The ready-made list, and rebuilds every `.blend` here |
 | `asset.json` | The version, and which other repositories this needs, at the exact versions used. [Format](https://github.com/StoryUniverseStudio/asset-format) |
 
 ## Use it from Python
@@ -35,14 +33,12 @@ mattress.update_tag()
 
 ## What to rely on
 
-- **Ready-made objects:** `Mattress`, `New mattress`, `Worn mattress`, `Full mattress`, `Vinyl mattress`.
 - **Origin:** the middle of the underside. The length runs along X.
 - **UVs:** `UVMap`, in metres. The side cover is one strip, joined at one back corner.
 - **Attributes:** `wear` and `cavity`, on points, 0 to 1.
 
 ## Known traps
 
-- **Objects in the shared files sit in a row,** so set the location after appending.
 - **It doesn't follow a bed.** Set its height yourself. Dorm bed's notes give the height of its springs.
 - **The underside is flat** and doesn't sag into springs or slats.
 - **Bulging sides make it a few millimetres bigger** than Length and Width.
@@ -50,17 +46,4 @@ mattress.update_tag()
 
 ## Change it
 
-1. Edit `source/mattress.py`, or `READY_MADE` in `source/build.py`. New settings go last.
-2. Get every repository it needs with `asset_tool.py fetch mattress --build`.
-3. Run `blender -b --factory-startup --python-exit-code 1 -P source/build.py`. It stops if any surface has gaps.
-4. Render a corner, a long side and the whole top in low light.
-5. Keep object names, setting names and origins the same, because other scenes depend on them. If one has to change, make it a new major version.
-
-## Rules for changes
-
-- Keep everything CC0. Only add textures or models that are CC0 themselves, and link each one in the readme.
-- Say in the readme that AI was used, and name the model.
-- Don't put personal details, private project names or folder paths in any file. Blender writes your folder path into every `.blend` it saves, so search the uncompressed file for it before committing.
-- Keep each file under 100 MB, which is GitHub's limit.
-- Add a line to **Versions** in the readme, change `version` in `asset.json`, and tag the release to match.
-- Keep the rest of `asset.json` true. After a rebuild, set each dependency to the version you built with. If you add or remove a texture, change `sources`.
+The script is `mattress/make.py` in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). Change it there, make the Blender file again with its `build.py`, then follow the shared guide. Common sizes are `presets` in `asset.json`. Render a corner, a long side and the whole top in low light, at all three detail levels.

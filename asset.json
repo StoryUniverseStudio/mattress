@@ -1,36 +1,177 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "mattress",
   "title": "Mattress",
   "description": "An adjustable mattress for Blender with a wipe-clean cover, piped edges and air vents, as found in dorms and hostels.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/mattress",
-  "tags": [
-    "2000s",
-    "bed",
-    "bedding",
-    "bedroom",
-    "college",
-    "dorm",
-    "furniture",
-    "mattress",
-    "modern"
-  ],
+  "tags": ["2000s", "bed", "bedding", "bedroom", "college", "dorm", "furniture", "mattress", "modern"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "dependencies": {
-    "open": {
-      "StoryUniverseStudio/coated-fabric": "1.0.0",
-      "StoryUniverseStudio/powder-coat": "1.1.0"
+  "blender": {"tested": "5.3"},
+  "dependencies": {"open": {"StoryUniverseStudio/coated-fabric": "1.0.1", "StoryUniverseStudio/powder-coat": "1.1.1"}},
+  "presets": [
+    {
+      "id": "mattress",
+      "name": "Mattress",
+      "offer": {"kind": "node_group", "name": "Mattress"},
+      "settings": {},
+      "materials": {
+        "Top cover": "coated-fabric/Coated fabric:Blue coated nylon",
+        "Side cover": "coated-fabric/Coated fabric:Blue coated nylon",
+        "Piping": "coated-fabric/Coated fabric:Blue coated nylon",
+        "Vent": "powder-coat/Powder coat:Black powder coat"
+      }
     },
-    "build": {
-      "StoryUniverseStudio/coated-fabric": "1.0.0",
-      "StoryUniverseStudio/powder-coat": "1.1.0"
+    {
+      "id": "new-mattress",
+      "name": "New mattress",
+      "offer": {"kind": "node_group", "name": "Mattress"},
+      "settings": {"Dip": 0.0, "Creases": 0.15, "Puckers": 0.4, "Edge wear": 0.05, "Dirt": 0.05, "Springs show": 0.1, "Seed": 2},
+      "materials": {
+        "Top cover": "coated-fabric/Coated fabric:Blue coated nylon",
+        "Side cover": "coated-fabric/Coated fabric:Blue coated nylon",
+        "Piping": "coated-fabric/Coated fabric:Blue coated nylon",
+        "Vent": "powder-coat/Powder coat:Black powder coat"
+      }
+    },
+    {
+      "id": "worn-mattress",
+      "name": "Worn mattress",
+      "offer": {"kind": "node_group", "name": "Mattress"},
+      "settings": {"Dip": 0.028, "Creases": 0.85, "Puckers": 0.8, "Edge wear": 0.8, "Dirt": 0.8, "Springs show": 0.45, "Seed": 3},
+      "materials": {
+        "Top cover": "coated-fabric/Coated fabric:Blue coated nylon",
+        "Side cover": "coated-fabric/Coated fabric:Blue coated nylon",
+        "Piping": "coated-fabric/Coated fabric:Blue coated nylon",
+        "Vent": "powder-coat/Powder coat:Black powder coat"
+      }
+    },
+    {
+      "id": "full-mattress",
+      "name": "Full mattress",
+      "offer": {"kind": "node_group", "name": "Mattress"},
+      "settings": {"Length": 1.905, "Width": 1.346, "Height": 0.2, "Seed": 4},
+      "materials": {
+        "Top cover": "coated-fabric/Coated fabric:Navy coated nylon",
+        "Side cover": "coated-fabric/Coated fabric:Navy coated nylon",
+        "Piping": "coated-fabric/Coated fabric:Navy coated nylon",
+        "Vent": "powder-coat/Powder coat:Black powder coat"
+      }
+    },
+    {
+      "id": "vinyl-mattress",
+      "name": "Vinyl mattress",
+      "offer": {"kind": "node_group", "name": "Mattress"},
+      "settings": {"Length": 1.905, "Width": 0.965, "Height": 0.15, "Fullness": 0.007, "Seed": 5},
+      "materials": {
+        "Top cover": "coated-fabric/Coated fabric:Blue vinyl",
+        "Side cover": "coated-fabric/Coated fabric:Blue vinyl",
+        "Piping": "coated-fabric/Coated fabric:Blue vinyl",
+        "Vent": "powder-coat/Powder coat:Black powder coat"
+      }
     }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Mattress",
+        "kind": "node_group",
+        "file": "Mattress.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 2.032, "min": 0.3, "max": 4.0, "description": "Along X"},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.914, "min": 0.2, "max": 3.0},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.178, "min": 0.03, "max": 0.6},
+          {
+            "name": "Corner radius",
+            "type": "number",
+            "unit": "m",
+            "default": 0.045,
+            "min": 0.01,
+            "max": 0.3,
+            "description": "Seen from above"
+          },
+          {
+            "name": "Fullness",
+            "type": "number",
+            "unit": "m",
+            "default": 0.01,
+            "min": 0.0,
+            "max": 0.05,
+            "description": "How far the top swells above its seam"
+          },
+          {
+            "name": "Piping width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.008,
+            "min": 0.001,
+            "max": 0.03,
+            "description": "The cord round the top and bottom edges"
+          },
+          {
+            "name": "Puckers",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Little gathers along the seams"
+          },
+          {
+            "name": "Creases",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Loose folds in the cover"
+          },
+          {"name": "Vents", "type": "integer", "default": 4, "min": 0, "max": 20, "description": "Air holes along each long side"},
+          {"name": "Vent width", "type": "number", "unit": "m", "default": 0.014, "min": 0.004, "max": 0.05},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {
+            "name": "Dip",
+            "type": "number",
+            "unit": "m",
+            "default": 0.012,
+            "min": 0.0,
+            "max": 0.12,
+            "description": "How far the middle has sunk from being slept on"
+          },
+          {
+            "name": "Springs show",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.2,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Faint rows of coils under the cover"
+          },
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.35, "min": 0.0, "max": 1.0},
+          {
+            "name": "Dirt",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Dust along the seams"
+          }
+        ],
+        "slots": ["Top cover", "Side cover", "Piping", "Vent"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {"name": "Mattress", "kind": "object", "file": "Mattress.blend"}
+    ]
   }
 }

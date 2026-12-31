@@ -19,7 +19,7 @@ git clone https://github.com/StoryUniverseStudio/mattress
 python3 asset-format/asset_tool.py fetch mattress
 ```
 
-Then append one of these objects from the file you need:
+These are the common ones:
 
 | Object | Size | Cover |
 |---|---|---|
@@ -29,12 +29,17 @@ Then append one of these objects from the file you need:
 | Full mattress | 191 × 135 × 20 cm | Navy nylon |
 | Vinyl mattress | 191 × 97 × 15 cm | Blue vinyl |
 
-| File | For | Faces in each mattress |
+| Level | For | Faces in each mattress |
 |---|---|---|
-| `<object> - Hero.blend` | Close-ups | About 197,000 to 269,000 |
-| `Mattress - Standard.blend` | Normal shots | About 17,000 to 23,000 |
-| `Mattress - Background.blend` | Filling a scene | About 1,100 to 1,250 |
-| `Mattress.blend` | Changing it | Adjustable |
+| Hero | Close-ups | About 197,000 to 269,000 |
+| Standard | Normal shots | About 17,000 to 23,000 |
+| Background | Filling a scene | About 1,100 to 1,250 |
+
+All five are settings of the one mattress in `Mattress.blend`, listed under `presets` in [asset.json](asset.json). To make one into a finished shape, get [Asset format](https://github.com/StoryUniverseStudio/asset-format) and run:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "mattress:Hero"
+```
 
 The first three fit [Dorm bed](https://github.com/StoryUniverseStudio/dorm-bed). Made and tested in Blender 5.3. Older versions haven't been tested.
 
@@ -75,13 +80,9 @@ The main size is the one US universities commonly use. The piping, vents and col
 | Cover and piping | [Coated fabric](https://github.com/StoryUniverseStudio/coated-fabric) |
 | Vents | [Powder coat](https://github.com/StoryUniverseStudio/powder-coat) |
 
-## Rebuilding it
+## Changing the design
 
-`python3 asset-format/asset_tool.py fetch mattress --build` gets everything needed. Then, from this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -102,5 +103,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.1:** now lists Powder coat 1.1.0. The Blender files are the same
 - **1.0.0:** first version
