@@ -103,6 +103,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.1:** now lists Coated fabric 1.2.0. The Blender files are the same
 - **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.1:** now lists Powder coat 1.1.0. The Blender files are the same
 - **1.0.0:** first version

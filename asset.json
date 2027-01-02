@@ -4,14 +4,14 @@
   "name": "mattress",
   "title": "Mattress",
   "description": "An adjustable mattress for Blender with a wipe-clean cover, piped edges and air vents, as found in dorms and hostels.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/mattress",
   "tags": ["2000s", "bed", "bedding", "bedroom", "college", "dorm", "furniture", "mattress", "modern"],
   "thumbnail": "images/thumbnail.jpg",
   "blender": {"tested": "5.3"},
-  "dependencies": {"open": {"StoryUniverseStudio/coated-fabric": "1.0.1", "StoryUniverseStudio/powder-coat": "1.1.1"}},
+  "dependencies": {"open": {"StoryUniverseStudio/coated-fabric": "1.2.0", "StoryUniverseStudio/powder-coat": "1.1.1"}},
   "presets": [
     {
       "id": "mattress",
